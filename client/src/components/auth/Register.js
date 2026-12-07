@@ -10,15 +10,18 @@ const Register = () => {
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
+    const [accountExists, setAccountExists] = useState(false);
     const { register } = useContext(AuthContext);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
+        setAccountExists(false);
         try {
             await register(first_name, last_name, email, password);
-        } catch (_err) {
-            setError('Unable to create an account with those details.');
+        } catch (err) {
+            setError(err.response?.data?.message || 'Unable to create an account with those details.');
+            setAccountExists(err.response?.status === 409);
         }
     };
 
@@ -88,7 +91,9 @@ const Register = () => {
                             {showPassword ? 'Hide' : 'Show'}
                         </button>
                     </div>
-                    {error && <p className="login-error" role="alert">{error}</p>}
+                    {error && <p className="login-error" role="alert">
+                        {error}{accountExists && <> <Link to="/login">Sign in</Link> instead.</>}
+                    </p>}
                     <button type="submit">Create account <span aria-hidden="true">→</span></button>
                 </form>
                 <p className="login-signup">Already have an account? <Link to="/login">Sign in</Link></p>

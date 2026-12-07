@@ -1,6 +1,6 @@
 // frontend/src/components/Login.js
 import React, { useState, useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import AuthContext from '../../context/AuthContext';
 import '../../App.css';
 
@@ -10,12 +10,14 @@ const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const { login } = useContext(AuthContext);
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
         try {
             await login(email, password);
+            navigate('/');
         } catch (_err) {
             setError('Unable to log in with that email and password.');
         }
