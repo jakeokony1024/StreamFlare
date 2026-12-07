@@ -1,9 +1,8 @@
 # StreamFlare
 
-Find popular TV shows and see where they stream in your country. The home page loads popular shows by default; search finds both movies and TV shows. Streaming options are grouped into subscription, free, and free with ads. Logins and saved favorites are deferred.
+Find popular TV shows and see where they stream in your country. The home page loads popular shows by default; search finds both movies and TV shows. Streaming options are grouped into subscription, free, and free with ads. Logins and saved favorites are deferred. View the live site [here](https://streamflarefree.netlify.app/)
 
 ## Data provider setup
-
 StreamFlare uses the TMDB API for show details and country-specific provider availability. The provider feed is powered by JustWatch. The API credential stays on the server.
 
 1. Create a TMDB account and request an API Read Access Token from the API section of your account settings.
