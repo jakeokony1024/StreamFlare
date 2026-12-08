@@ -1,4 +1,5 @@
-#header, #footer {
+#header,
+#footer {
   height: 5rem;
   align-items: center;
 }
@@ -62,6 +63,10 @@
     linear-gradient(145deg, #211332 0%, #30194b 52%, #1b102b 100%);
 }
 
+:root {
+  --font-display: Georgia, serif;
+}
+
 .login-glow {
   position: absolute;
   z-index: -1;
@@ -96,6 +101,12 @@
   box-shadow: 0 2rem 5rem rgba(9, 4, 17, .38), inset 0 1px 0 rgba(255, 255, 255, .75);
 }
 
+.login-mark,
+.brand-mark,
+.poster-placeholder {
+  font-family: var(--font-display);
+}
+
 .login-mark {
   display: grid;
   width: 2.75rem;
@@ -105,7 +116,6 @@
   border-radius: .9rem;
   background: #34204b;
   color: #f7df9d;
-  font-family: Georgia, serif;
   font-size: 1.5rem;
   font-weight: 700;
   box-shadow: 0 .4rem 1rem rgba(40, 26, 61, .2);
@@ -305,7 +315,6 @@
   border-radius: .65rem;
   background: var(--flare-purple);
   color: var(--flare-gold);
-  font-family: Georgia, serif;
   font-size: 1.2rem;
 }
 
@@ -469,7 +478,7 @@
 }
 
 .results-kicker {
-  margin-bottom: .55rem;
+  margin: 0 0 .55rem;
   color: #89789a;
   font-size: .62rem;
 }
@@ -532,7 +541,6 @@
   display: grid;
   place-items: center;
   color: #927da1;
-  font-family: Georgia, serif;
   font-size: 2rem;
 }
 
